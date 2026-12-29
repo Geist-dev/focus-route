@@ -1,0 +1,2 @@
+# Security
+Run capture on a page you control or have permission to test, not production transactions. Key presses can trigger real application behavior. Trace IDs are supplied by the test author: do not put secrets or personal data in them. Review artifacts before publishing. Report security issues through GitHub's private vulnerability reporting if enabled; otherwise use a non-sensitive issue to coordinate disclosure without posting exploit details or secrets.

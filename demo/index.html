@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Focus Route · Modal fixture</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#152238;font:16px/1.5 system-ui,sans-serif}main{max-width:780px;padding:36px 22px;margin:auto}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:12px 0}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:800;color:#2753a2}.panel{background:#fff;border:1px solid #d5dce8;border-radius:16px;padding:24px;margin-top:24px}button,a,input{font:inherit}button{border:1px solid #325ca5;border-radius:8px;padding:10px 16px;background:#dce8ff;color:#152238;font-weight:650;cursor:pointer;margin:8px 8px 8px 0}button.primary{background:#204b9b;color:#fff}input{width:100%;border:1px solid #8a9ebd;border-radius:6px;padding:10px}a{color:#204b9b}button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #cc5500;outline-offset:3px}dialog{border:1px solid #566e98;border-radius:16px;background:#fff;color:#152238;width:min(90vw,440px);padding:24px;box-shadow:0 12px 50px #23416942}dialog::backdrop{background:#1522389c}.badge{display:inline-block;background:#dbe8ff;padding:4px 10px;border-radius:30px;font-weight:700}.bug{background:#ffe5c0}.controls{margin-top:20px}p{max-width:65ch}footer{margin-top:28px;color:#46556b;font-size:14px}
+</style><main><div class="eyebrow">Real keyboard · reproducible fixture</div><h1>One modal. Two focus routes.</h1><p>Both modes look like a dialog. Only the baseline uses the browser's modal focus boundary. Use Enter, Tab and Escape to compare.</p><span id="mode" class="badge"></span><div class="panel"><h2>Account settings</h2><p>No real accounts, forms or submissions. Everything here is a local synthetic test.</p><button class="primary" data-focus-key="open" id="open">Edit display name</button>
+<dialog id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">Edit display name</h2><label for="name">Name</label><input id="name" data-focus-key="name" placeholder="Test only" autofocus><div class="controls"><button data-focus-key="save" id="save">Save (demo)</button><button data-focus-key="close" id="close">Close</button></div></dialog>
+<button data-focus-key="background" id="background">Background action</button><p id="status" role="status">No changes.</p></div>
+<footer>Try the <a data-focus-key="switch" id="switch">other mode</a>. A non-modal dialog is not inherently wrong; this fixture intentionally requires modal behavior.</footer></main>
+<script>
+const broken=new URLSearchParams(location.search).get("mode")==="broken";
+const $=id=>document.getElementById(id);
+$("mode").textContent=broken?"Candidate · non-modal":"Baseline · modal";
+$("mode").classList.toggle("bug",broken);
+$("switch").href=broken?"?mode=baseline":"?mode=broken";
+$("open").addEventListener("click",()=>{broken?$("dialog").show():$("dialog").showModal();$("name").focus()});
+const close=()=>{$("dialog").close();$("open").focus()};
+$("close").addEventListener("click",close);
+$("save").addEventListener("click",()=>{$("status").textContent="Demo saved.";close()});
+$("dialog").addEventListener("cancel",e=>{e.preventDefault();close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dialog").open){e.preventDefault();close()}});
+$("background").addEventListener("click",()=>{$("status").textContent="Background action reached.";});
+</script></html>

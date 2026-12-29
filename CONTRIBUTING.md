@@ -1,0 +1,2 @@
+# Contributing
+Use Node 20+, run `npm ci`, `npx playwright install chromium`, and `npm test`. For behavior changes, add a small self-contained fixture and a real-browser regression test. Keep test IDs non-sensitive and deterministic. Document limitations rather than claiming conformance. Do not include real account data or screenshots of private pages. Open an issue or pull request with reproduction steps and browser/version information.

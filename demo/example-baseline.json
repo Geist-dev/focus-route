@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "key": null,
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "keyed",
+        "id": "open",
+        "hit": "some",
+        "sampled": 5,
+        "clear": 5
+      }
+    },
+    {
+      "key": "Enter",
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "keyed",
+        "id": "name",
+        "hit": "some",
+        "sampled": 5,
+        "clear": 5
+      }
+    },
+    {
+      "key": "Tab",
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "keyed",
+        "id": "save",
+        "hit": "some",
+        "sampled": 5,
+        "clear": 5
+      }
+    },
+    {
+      "key": "Tab",
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "keyed",
+        "id": "close",
+        "hit": "some",
+        "sampled": 5,
+        "clear": 5
+      }
+    },
+    {
+      "key": "Tab",
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "outside-document"
+      }
+    },
+    {
+      "key": "Shift+Tab",
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "keyed",
+        "id": "close",
+        "hit": "some",
+        "sampled": 5,
+        "clear": 5
+      }
+    },
+    {
+      "key": "Escape",
+      "viewport": {
+        "width": 960,
+        "height": 680
+      },
+      "focus": {
+        "state": "keyed",
+        "id": "open",
+        "hit": "some",
+        "sampled": 5,
+        "clear": 5
+      }
+    }
+  ]
+}

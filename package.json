@@ -1,0 +1,27 @@
+{
+  "name": "@geist-dev/focus-route",
+  "version": "1.0.0",
+  "description": "Capture and compare real browser keyboard-focus routes with stable test keys",
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "bin": {
+    "focus-route": "./src/cli.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node demo/run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  }
+}
